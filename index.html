@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111313" />
+    <title>Clipora — Convierte videos en clips</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Clipora, inicio">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 5.5h8.5a5 5 0 1 1 0 10H5v-10Z" stroke="currentColor" stroke-width="2.2" />
+              <path d="M5 10.5h8.5a5 5 0 1 1 0 10H5v-10Z" stroke="currentColor" stroke-width="2.2" />
+            </svg>
+          </span>
+          <span>clipora</span>
+        </a>
+        <div class="topbar-note">
+          <span class="privacy-dot"></span>
+          Tus videos se quedan en tu dispositivo
+        </div>
+        <button class="help-button" type="button" aria-label="Ayuda">?</button>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div class="eyebrow"><span></span> TU ESTUDIO DE CLIPS</div>
+          <h1>Un video largo.<br /><span>Muchos momentos.</span></h1>
+          <p>Sube tu video, elige el formato y crea clips listos para compartir.</p>
+        </section>
+
+        <section class="workspace" aria-label="Editor de video">
+          <div class="main-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="step-number">01</span>
+                <h2>Tu video</h2>
+              </div>
+              <span class="file-note" id="fileNote">MP4, MOV o WEBM · hasta 2 GB</span>
+            </div>
+
+            <label class="upload-zone" id="uploadZone" for="videoFile">
+              <input id="videoFile" type="file" accept="video/mp4,video/webm,video/quicktime,.mov,.mp4,.webm" />
+              <span class="upload-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v3A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <strong>Arrastra tu video aquí</strong>
+              <span class="upload-subtext">o <span class="choose-link">explora tus archivos</span></span>
+              <span class="upload-hint">Tu archivo no se sube a internet</span>
+            </label>
+
+            <div class="video-preview hidden" id="videoPreview">
+              <video id="sourceVideo" playsinline controls></video>
+              <div class="video-meta">
+                <div class="video-file-info">
+                  <span class="video-file-icon">▶</span>
+                  <div>
+                    <strong id="videoName"></strong>
+                    <span id="videoDetails"></span>
+                  </div>
+                </div>
+                <button class="text-button" id="changeVideo" type="button">Cambiar video</button>
+              </div>
+            </div>
+
+            <div class="settings">
+              <div class="panel-heading settings-heading">
+                <div>
+                  <span class="step-number">02</span>
+                  <h2>Personaliza tus clips</h2>
+                </div>
+              </div>
+              <div class="settings-grid">
+                <label class="field">
+                  <span class="field-label">Duración de cada clip</span>
+                  <span class="select-wrap">
+                    <select id="clipLength">
+                      <option value="15">15 segundos</option>
+                      <option value="30" selected>30 segundos</option>
+                      <option value="45">45 segundos</option>
+                      <option value="60">60 segundos</option>
+                    </select>
+                    <span class="select-chevron">⌄</span>
+                  </span>
+                </label>
+                <fieldset class="field format-field">
+                  <legend class="field-label">Formato</legend>
+                  <div class="format-options">
+                    <label class="format-option">
+                      <input type="radio" name="format" value="portrait" checked />
+                      <span class="format-card">
+                        <span class="format-icon portrait-icon"></span>
+                        <span>Vertical</span>
+                        <small>9:16</small>
+                      </span>
+                    </label>
+                    <label class="format-option">
+                      <input type="radio" name="format" value="square" />
+                      <span class="format-card">
+                        <span class="format-icon square-icon"></span>
+                        <span>Cuadrado</span>
+                        <small>1:1</small>
+                      </span>
+                    </label>
+                    <label class="format-option">
+                      <input type="radio" name="format" value="original" />
+                      <span class="format-card">
+                        <span class="format-icon original-icon"></span>
+                        <span>Original</span>
+                        <small>Fuente</small>
+                      </span>
+                    </label>
+                  </div>
+                </fieldset>
+                <label class="field title-field">
+                  <span class="field-label">Texto sobre el video <span class="optional">opcional</span></span>
+                  <input id="overlayText" type="text" maxlength="60" placeholder="Ej. Mi mejor momento ✨" />
+                </label>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <p id="statusMessage" aria-live="polite">Sube un video para empezar a crear.</p>
+              <button class="create-button" id="createClips" type="button" disabled>
+                <span>Crear clips</span>
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <aside class="side-panel">
+            <div class="side-heading">
+              <div>
+                <span class="step-number">03</span>
+                <h2>Tus clips</h2>
+              </div>
+              <span class="clip-count" id="clipCount">0</span>
+            </div>
+            <div class="empty-state" id="emptyState">
+              <div class="empty-illustration" aria-hidden="true">
+                <span class="film-strip"><i></i><i></i><i></i></span>
+                <span class="spark spark-one">✳</span>
+                <span class="spark spark-two">✦</span>
+              </div>
+              <strong>Tu siguiente gran clip<br />empieza aquí</strong>
+              <p>Cuando crees clips, aparecerán aquí para que puedas descargarlos.</p>
+            </div>
+            <div class="clip-list" id="clipList"></div>
+            <div class="processing hidden" id="processing">
+              <span class="spinner"></span>
+              <div>
+                <strong>Creando tus clips…</strong>
+                <span id="processingText">Preparando el video</span>
+              </div>
+            </div>
+            <div class="privacy-card">
+              <span class="lock-icon" aria-hidden="true">⌑</span>
+              <span><strong>Privado por diseño</strong><br />El procesamiento ocurre en tu navegador.</span>
+            </div>
+          </aside>
+        </section>
+        <footer>Hecho para compartir lo mejor de cada momento <span>✦</span></footer>
+      </main>
+    </div>
+  </body>
+</html>
